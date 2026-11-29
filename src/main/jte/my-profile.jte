@@ -496,8 +496,8 @@
     }
 
     .preference-modal-panel {
-      width: min(760px, 100%);
-      max-height: min(720px, calc(100vh - 40px));
+      width: min(808px, 100%);
+      max-height: min(768px, calc(100vh - 40px));
       box-sizing: border-box;
       overflow-y: auto;
       overflow-x: hidden;
@@ -511,7 +511,7 @@
 
     @supports (height: 100dvh) {
       .preference-modal-panel {
-        max-height: min(720px, calc(100dvh - 40px));
+        max-height: min(768px, calc(100dvh - 40px));
       }
     }
 
@@ -548,36 +548,30 @@
     }
 
     .preference-modal-editor {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: stretch;
-      gap: 0 18px;
+      display: block;
     }
 
     .preference-modal-editor .preference-size-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: minmax(0, 1fr);
-      align-content: stretch;
-      gap: 12px;
-      margin: 0;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-auto-rows: auto;
+      gap: 15px;
+      margin-bottom: 20px;
     }
 
     .preference-size-grid .form-group {
       min-width: 0;
-      margin: 0;
+      margin-bottom: 20px;
     }
 
     .preference-textarea-group {
-      display: flex;
+      display: block;
       min-width: 0;
-      flex-direction: column;
-      margin: 0;
+      margin-bottom: 20px;
     }
 
     .preference-modal textarea {
       width: 100%;
-      min-height: 13rem;
-      flex: 1 1 auto;
+      min-height: 190px;
       box-sizing: border-box;
       resize: vertical;
     }
