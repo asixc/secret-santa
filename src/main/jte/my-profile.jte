@@ -583,6 +583,70 @@
       margin-top: 20px;
     }
 
+    .unsaved-changes-confirmation {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(36, 11, 54, 0.68);
+    }
+
+    .unsaved-changes-confirmation[hidden] {
+      display: none;
+    }
+
+    .unsaved-changes-panel {
+      width: min(420px, 100%);
+      box-sizing: border-box;
+      padding: 22px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 16px 48px rgba(36, 11, 54, 0.32);
+    }
+
+    .unsaved-changes-panel h4 {
+      margin: 0 0 10px;
+      color: #c31432;
+      font-size: 18px;
+    }
+
+    .unsaved-changes-panel p {
+      margin: 0;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .unsaved-changes-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .unsaved-changes-actions button {
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 22px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .unsaved-continue-button {
+      border: 1px solid #ddd;
+      background: white;
+      color: #555;
+    }
+
+    .unsaved-discard-button {
+      border: 0;
+      background: #a71d38;
+      color: white;
+    }
+
     body.preference-modal-open {
       overflow: hidden !important;
     }
@@ -667,6 +731,14 @@
 
       .preference-cancel-button,
       .preference-apply-button {
+        width: 100%;
+      }
+
+      .unsaved-changes-actions {
+        flex-direction: column-reverse;
+      }
+
+      .unsaved-changes-actions button {
         width: 100%;
       }
     }
@@ -861,6 +933,16 @@
                         <div class="preference-modal-actions">
                           <button type="button" class="preference-cancel-button" data-preference-cancel>Cancelar</button>
                           <button type="submit" class="preference-apply-button" data-preference-apply>Guardar</button>
+                        </div>
+                      </div>
+                      <div class="unsaved-changes-confirmation" data-unsaved-confirmation hidden>
+                        <div class="unsaved-changes-panel" role="alertdialog" aria-modal="true" aria-labelledby="unsaved_title_${perfilDelSorteo.getId()}" aria-describedby="unsaved_message_${perfilDelSorteo.getId()}">
+                          <h4 id="unsaved_title_${perfilDelSorteo.getId()}">¿Descartar cambios?</h4>
+                          <p id="unsaved_message_${perfilDelSorteo.getId()}">Hay cambios sin guardar. Si sales ahora, se perderán.</p>
+                          <div class="unsaved-changes-actions">
+                            <button type="button" class="unsaved-continue-button" data-keep-editing>Seguir editando</button>
+                            <button type="button" class="unsaved-discard-button" data-discard-changes>Salir sin guardar</button>
+                          </div>
                         </div>
                       </div>
                     </div>
