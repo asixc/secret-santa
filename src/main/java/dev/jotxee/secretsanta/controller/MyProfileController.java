@@ -122,6 +122,8 @@ public class MyProfileController {
         } catch (SecurityException e) {
             log.warn("Intento de modificación no autorizado: {}", e.getMessage());
             redirectAttributes.addFlashAttribute("error", "No tienes permiso para modificar este perfil");
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
         } catch (Exception e) {
             log.error("Error al actualizar el perfil del sorteo", e);
             redirectAttributes.addFlashAttribute("error", "Error al actualizar el perfil del sorteo");
