@@ -24,8 +24,8 @@
       <div class="login-error">Usuario o contraseña incorrectos</div>
     @endif
     <form class="login-form" method="post" action="/login">
-      <label for="username">Usuario</label>
-      <input type="text" id="username" name="username" required autofocus />
+      <label for="username">Email o usuario</label>
+      <input type="text" id="username" name="username" placeholder="john.doe@example.com" autocomplete="username" required autofocus />
       <label for="password">Contraseña</label>
       <input type="password" id="password" name="password" required />
       <button type="submit">Entrar</button>

@@ -35,16 +35,16 @@ public class PerfilSorteo {
     @Convert(converter = EmailEncryptConverter.class)
     private String asignadoA;
     
-    @Column(name = "talla_camisa")
+    @Column(name = "talla_camisa", length = 100)
     private String tallaCamisa;
     
-    @Column(name = "talla_pantalon")
+    @Column(name = "talla_pantalon", length = 100)
     private String tallaPantalon;
     
-    @Column(name = "talla_zapato")
+    @Column(name = "talla_zapato", length = 100)
     private String tallaZapato;
     
-    @Column(name = "talla_chaqueta")
+    @Column(name = "talla_chaqueta", length = 100)
     private String tallaChaqueta;
     
     @Column(columnDefinition = "TEXT")

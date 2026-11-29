@@ -77,6 +77,51 @@ class UsuarioServiceTest {
     }
 
     @Test
+    void actualizarPerfilSorteo_acepta100CaracteresEnTallasY500EnPreferencias() {
+        PerfilSorteo perfil = new PerfilSorteo();
+        Usuario usuario = new Usuario();
+        usuario.setNombre("Usuario de prueba");
+        perfil.setUsuario(usuario);
+        when(perfilSorteoRepository.findByIdAndUsuarioId(10L, 7L)).thenReturn(Optional.of(perfil));
+        String maxSizeValue = "x".repeat(UsuarioService.MAX_SIZE_FIELD_LENGTH);
+        String maxPreferencesValue = "x".repeat(UsuarioService.MAX_PREFERENCES_LENGTH);
+
+        usuarioService.actualizarPerfilSorteo(
+            7L, 10L, maxSizeValue, maxSizeValue, maxSizeValue, maxSizeValue, maxPreferencesValue
+        );
+
+        assertEquals(maxSizeValue, perfil.getTallaCamisa());
+        assertEquals(maxSizeValue, perfil.getTallaPantalon());
+        assertEquals(maxSizeValue, perfil.getTallaZapato());
+        assertEquals(maxSizeValue, perfil.getTallaChaqueta());
+        assertEquals(maxPreferencesValue, perfil.getPreferencias());
+        verify(perfilSorteoRepository).save(perfil);
+    }
+
+    @Test
+    void actualizarPerfilSorteo_rechazaTallasSobre100YPreferenciasSobre500() {
+        String oversizedSize = "x".repeat(UsuarioService.MAX_SIZE_FIELD_LENGTH + 1);
+
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
+            7L, 10L, oversizedSize, "42", "43", "L", "Preferencias"
+        ));
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
+            7L, 10L, "M", oversizedSize, "43", "L", "Preferencias"
+        ));
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
+            7L, 10L, "M", "42", oversizedSize, "L", "Preferencias"
+        ));
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
+            7L, 10L, "M", "42", "43", oversizedSize, "Preferencias"
+        ));
+        assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
+            7L, 10L, "M", "42", "43", "L", "x".repeat(UsuarioService.MAX_PREFERENCES_LENGTH + 1)
+        ));
+        verify(perfilSorteoRepository, never()).findByIdAndUsuarioId(any(), any());
+        verify(perfilSorteoRepository, never()).save(any(PerfilSorteo.class));
+    }
+
+    @Test
     void actualizarPerfilSorteo_rechazaUnPerfilDeOtroUsuario() {
         when(perfilSorteoRepository.findByIdAndUsuarioId(10L, 7L))
             .thenReturn(Optional.empty());

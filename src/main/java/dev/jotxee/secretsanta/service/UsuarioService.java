@@ -22,6 +22,8 @@ public class UsuarioService {
 
     public static final String USUARIO_NO_ENCONTRADO = "Usuario no encontrado";
     public static final String PERFIL_NO_ENCONTRADO = "Perfil de sorteo no encontrado";
+    public static final int MAX_SIZE_FIELD_LENGTH = 100;
+    public static final int MAX_PREFERENCES_LENGTH = 500;
     
     private final UsuarioRepository usuarioRepository;
     private final PerfilSorteoRepository perfilSorteoRepository;
@@ -50,6 +52,12 @@ public class UsuarioService {
                                                 String tallaCamisa, String tallaPantalon,
                                                 String tallaZapato, String tallaChaqueta,
                                                 String preferencias) {
+        validarLongitudMaxima("Talla de camisa", tallaCamisa, MAX_SIZE_FIELD_LENGTH);
+        validarLongitudMaxima("Talla de pantalón", tallaPantalon, MAX_SIZE_FIELD_LENGTH);
+        validarLongitudMaxima("Talla de zapato", tallaZapato, MAX_SIZE_FIELD_LENGTH);
+        validarLongitudMaxima("Talla de chaqueta", tallaChaqueta, MAX_SIZE_FIELD_LENGTH);
+        validarLongitudMaxima("Preferencias", preferencias, MAX_PREFERENCES_LENGTH);
+
         PerfilSorteo perfil = perfilSorteoRepository.findByIdAndUsuarioId(perfilId, usuarioId)
             .orElseThrow(() -> new SecurityException("No puedes modificar este perfil"));
 
@@ -62,6 +70,12 @@ public class UsuarioService {
         perfilSorteoRepository.save(perfil);
         log.info("Perfil del sorteo actualizado: {} del usuario: {}", perfil.getId(), perfil.getUsuario().getNombre());
         return perfil;
+    }
+
+    private void validarLongitudMaxima(String campo, String valor, int maxLength) {
+        if (valor != null && valor.length() > maxLength) {
+            throw new IllegalArgumentException(campo + " no puede superar " + maxLength + " caracteres");
+        }
     }
 
     /**

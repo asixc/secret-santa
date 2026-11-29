@@ -488,6 +488,7 @@
       justify-content: center;
       padding: 20px;
       background: rgba(36, 11, 54, 0.58);
+      overflow: hidden;
     }
 
     .preference-modal[hidden] {
@@ -495,13 +496,23 @@
     }
 
     .preference-modal-panel {
-      width: min(760px, 100%);
-      max-height: min(720px, calc(100vh - 40px));
+      width: min(808px, 100%);
+      max-height: min(768px, calc(100vh - 40px));
+      box-sizing: border-box;
       overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       padding: 24px;
       border-radius: 14px;
       background: white;
       box-shadow: 0 20px 60px rgba(36, 11, 54, 0.32);
+    }
+
+    @supports (height: 100dvh) {
+      .preference-modal-panel {
+        max-height: min(768px, calc(100dvh - 40px));
+      }
     }
 
     .preference-modal-heading {
@@ -536,10 +547,32 @@
       line-height: 1;
     }
 
+    .preference-modal-editor {
+      display: block;
+    }
+
+    .preference-modal-editor .preference-size-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-auto-rows: auto;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .preference-size-grid .form-group {
+      min-width: 0;
+      margin-bottom: 20px;
+    }
+
+    .preference-textarea-group {
+      display: block;
+      min-width: 0;
+      margin-bottom: 20px;
+    }
+
     .preference-modal textarea {
       width: 100%;
-      box-sizing: border-box;
       min-height: 190px;
+      box-sizing: border-box;
       resize: vertical;
     }
 
@@ -548,6 +581,74 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 20px;
+    }
+
+    .unsaved-changes-confirmation {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(36, 11, 54, 0.68);
+    }
+
+    .unsaved-changes-confirmation[hidden] {
+      display: none;
+    }
+
+    .unsaved-changes-panel {
+      width: min(420px, 100%);
+      box-sizing: border-box;
+      padding: 22px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 16px 48px rgba(36, 11, 54, 0.32);
+    }
+
+    .unsaved-changes-panel h4 {
+      margin: 0 0 10px;
+      color: #c31432;
+      font-size: 18px;
+    }
+
+    .unsaved-changes-panel p {
+      margin: 0;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .unsaved-changes-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .unsaved-changes-actions button {
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 22px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .unsaved-continue-button {
+      border: 1px solid #ddd;
+      background: white;
+      color: #555;
+    }
+
+    .unsaved-discard-button {
+      border: 0;
+      background: #a71d38;
+      color: white;
+    }
+
+    body.preference-modal-open {
+      overflow: hidden !important;
     }
 
     .preference-cancel-button,
@@ -571,10 +672,6 @@
       color: white;
     }
 
-    body.preference-modal-open {
-      overflow: hidden;
-    }
-
     @media (max-width: 600px) {
       .preference-card-heading {
         align-items: stretch;
@@ -591,17 +688,57 @@
       }
 
       .preference-modal-panel {
-        max-height: calc(100vh - 18px);
+        width: 100%;
+        height: min(94vh, 720px);
+        max-height: calc(100vh - env(safe-area-inset-top, 0px));
         border-radius: 14px 14px 0 0;
-        padding: 20px;
+        padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .preference-modal-editor {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .preference-modal-editor .preference-size-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .preference-modal textarea {
+        min-height: clamp(15rem, 36vh, 19rem);
       }
 
       .preference-modal-actions {
+        position: sticky;
+        z-index: 1;
+        bottom: 0;
         flex-direction: column-reverse;
+        padding: 12px 0;
+        border-top: 1px solid #ececf2;
+        background: rgba(255, 255, 255, 0.98);
+      }
+
+      @supports (height: 100dvh) {
+        .preference-modal-panel {
+          height: min(94dvh, 720px);
+          max-height: calc(100dvh - env(safe-area-inset-top, 0px));
+        }
+
+        .preference-modal textarea {
+          min-height: clamp(15rem, 36dvh, 19rem);
+        }
       }
 
       .preference-cancel-button,
       .preference-apply-button {
+        width: 100%;
+      }
+
+      .unsaved-changes-actions {
+        flex-direction: column-reverse;
+      }
+
+      .unsaved-changes-actions button {
         width: 100%;
       }
     }
@@ -768,32 +905,44 @@
                           </div>
                           <button type="button" class="preference-modal-close" data-preference-close aria-label="Cerrar">&times;</button>
                         </div>
-                        <div class="form-grid">
-                          <div class="form-group">
-                            <label for="tallaCamisa_${perfilDelSorteo.getId()}">👕 Talla de Camisa</label>
-                            <input type="text" id="tallaCamisa_${perfilDelSorteo.getId()}" name="tallaCamisa" value="${valorCamisa}" placeholder="Ej: S, M, L, XL">
+                        <div class="preference-modal-editor">
+                          <div class="form-grid preference-size-grid">
+                            <div class="form-group">
+                              <label for="tallaCamisa_${perfilDelSorteo.getId()}">👕 Talla de Camisa</label>
+                              <input type="text" id="tallaCamisa_${perfilDelSorteo.getId()}" name="tallaCamisa" value="${valorCamisa}" placeholder="Ej: S, M, L, XL" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                              <label for="tallaPantalon_${perfilDelSorteo.getId()}">👖 Talla de Pantalón</label>
+                              <input type="text" id="tallaPantalon_${perfilDelSorteo.getId()}" name="tallaPantalon" value="${valorPantalon}" placeholder="Ej: 42, 44" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                              <label for="tallaZapato_${perfilDelSorteo.getId()}">👟 Talla de Zapato</label>
+                              <input type="text" id="tallaZapato_${perfilDelSorteo.getId()}" name="tallaZapato" value="${valorZapato}" placeholder="Ej: 42, 38" maxlength="100">
+                            </div>
+                            <div class="form-group">
+                              <label for="tallaChaqueta_${perfilDelSorteo.getId()}">🧥 Talla de Chaqueta</label>
+                              <input type="text" id="tallaChaqueta_${perfilDelSorteo.getId()}" name="tallaChaqueta" value="${valorChaqueta}" placeholder="Ej: S, M, L" maxlength="100">
+                            </div>
                           </div>
-                          <div class="form-group">
-                            <label for="tallaPantalon_${perfilDelSorteo.getId()}">👖 Talla de Pantalón</label>
-                            <input type="text" id="tallaPantalon_${perfilDelSorteo.getId()}" name="tallaPantalon" value="${valorPantalon}" placeholder="Ej: 42, 44">
-                          </div>
-                          <div class="form-group">
-                            <label for="tallaZapato_${perfilDelSorteo.getId()}">👟 Talla de Zapato</label>
-                            <input type="text" id="tallaZapato_${perfilDelSorteo.getId()}" name="tallaZapato" value="${valorZapato}" placeholder="Ej: 42, 38">
-                          </div>
-                          <div class="form-group">
-                            <label for="tallaChaqueta_${perfilDelSorteo.getId()}">🧥 Talla de Chaqueta</label>
-                            <input type="text" id="tallaChaqueta_${perfilDelSorteo.getId()}" name="tallaChaqueta" value="${valorChaqueta}" placeholder="Ej: S, M, L">
+                          <div class="form-group preference-textarea-group">
+                            <label for="preferencias_${perfilDelSorteo.getId()}">💭 Preferencias y gustos</label>
+                            <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" maxlength="500" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
+                            <small class="markdown-help">Máximo 500 caracteres. Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
                           </div>
                         </div>
-                        <div class="form-group">
-                          <label for="preferencias_${perfilDelSorteo.getId()}">💭 Preferencias y gustos</label>
-                          <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
-                        </div>
-                        <small class="markdown-help">Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
                         <div class="preference-modal-actions">
                           <button type="button" class="preference-cancel-button" data-preference-cancel>Cancelar</button>
                           <button type="submit" class="preference-apply-button" data-preference-apply>Guardar</button>
+                        </div>
+                      </div>
+                      <div class="unsaved-changes-confirmation" data-unsaved-confirmation hidden>
+                        <div class="unsaved-changes-panel" role="alertdialog" aria-modal="true" aria-labelledby="unsaved_title_${perfilDelSorteo.getId()}" aria-describedby="unsaved_message_${perfilDelSorteo.getId()}">
+                          <h4 id="unsaved_title_${perfilDelSorteo.getId()}">¿Descartar cambios?</h4>
+                          <p id="unsaved_message_${perfilDelSorteo.getId()}">Hay cambios sin guardar. Si sales ahora, se perderán.</p>
+                          <div class="unsaved-changes-actions">
+                            <button type="button" class="unsaved-continue-button" data-keep-editing>Seguir editando</button>
+                            <button type="button" class="unsaved-discard-button" data-discard-changes>Salir sin guardar</button>
+                          </div>
                         </div>
                       </div>
                     </div>
