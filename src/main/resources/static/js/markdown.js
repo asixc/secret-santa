@@ -66,6 +66,8 @@
 
   document.querySelectorAll('[data-preference-modal]').forEach((modal) => {
     const source = document.getElementById(modal.dataset.preferenceSource);
+    const panel = modal.querySelector('.preference-modal-panel');
+    const closeButton = modal.querySelector('[data-preference-close]');
     const openButtons = document.querySelectorAll('[data-preference-open="' + modal.id + '"]');
     const fields = modal.querySelectorAll('input:not([type="hidden"]), textarea');
     let originalValues = new Map();
@@ -89,7 +91,12 @@
       originalValues = new Map([...fields].map((field) => [field, field.value]));
       modal.hidden = false;
       document.body.classList.add('preference-modal-open');
-      fields[0].focus();
+      panel.scrollTop = 0;
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        closeButton.focus({ preventScroll: true });
+      } else {
+        fields[0].focus({ preventScroll: true });
+      }
     }));
 
     modal.querySelectorAll('[data-preference-cancel], [data-preference-close]')
