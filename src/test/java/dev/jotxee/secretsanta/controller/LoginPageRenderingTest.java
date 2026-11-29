@@ -24,6 +24,6 @@ class LoginPageRenderingTest {
         mockMvc.perform(get("/login"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString(
-                        "placeholder=\"dohn.joe@gmail.com\"")));
+                        "placeholder=\"john.doe@example.com\"")));
     }
 }
