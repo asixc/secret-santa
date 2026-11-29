@@ -926,8 +926,9 @@
                           </div>
                           <div class="form-group preference-textarea-group">
                             <label for="preferencias_${perfilDelSorteo.getId()}">💭 Preferencias y gustos</label>
-                            <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" maxlength="500" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
-                            <small class="markdown-help">Máximo 500 caracteres. Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
+                            <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" maxlength="5000" aria-describedby="preferencias_count_${perfilDelSorteo.getId()}" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}" data-character-count="preferencias_count_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
+                            <small id="preferencias_count_${perfilDelSorteo.getId()}" class="markdown-help">${valorPreferencias.length()} / 5000 caracteres</small>
+                            <small class="markdown-help">Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
                           </div>
                         </div>
                         <div class="preference-modal-actions">
@@ -977,6 +978,6 @@
       </div>
     @endif
   </div>
-  <script src="/js/markdown.js?v=3"></script>
+  <script src="/js/markdown.js?v=4"></script>
 </body>
 </html>

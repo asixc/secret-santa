@@ -56,11 +56,15 @@
     const emptyState = source.dataset.emptyTarget
       ? document.querySelector('[data-preference-empty="' + source.dataset.emptyTarget + '"]')
       : null;
+    const characterCount = source.dataset.characterCount
+      ? document.getElementById(source.dataset.characterCount)
+      : null;
     const updatePreview = () => {
       const rendered = renderMarkdown(source.value);
       if (preview) preview.innerHTML = rendered;
       if (targetPreview) targetPreview.innerHTML = rendered;
       if (emptyState) emptyState.hidden = Boolean(source.value.trim());
+      if (characterCount) characterCount.textContent = source.value.length + ' / ' + source.maxLength + ' caracteres';
     };
     source.addEventListener('input', updatePreview);
     updatePreview();
