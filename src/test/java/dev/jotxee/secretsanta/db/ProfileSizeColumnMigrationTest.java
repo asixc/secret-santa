@@ -21,7 +21,7 @@ class ProfileSizeColumnMigrationTest {
     );
 
     @Test
-    void migrationExpandsAllSizeColumnsTo500AndPreservesExistingValues() throws Exception {
+    void migrationExpandsAllSizeColumnsTo100AndPreservesExistingValues() throws Exception {
         JdbcDataSource dataSource = new JdbcDataSource();
         dataSource.setURL("jdbc:h2:mem:profile_size_migration;MODE=PostgreSQL;DB_CLOSE_DELAY=-1");
 
@@ -42,11 +42,11 @@ class ProfileSizeColumnMigrationTest {
             for (String column : SIZE_COLUMNS) {
                 try (ResultSet metadata = connection.getMetaData().getColumns(null, null, "PERFIL_SORTEO", column)) {
                     assertTrue(metadata.next(), "Expected migrated column " + column);
-                    assertEquals(500, metadata.getInt("COLUMN_SIZE"), "Unexpected size for " + column);
+                    assertEquals(100, metadata.getInt("COLUMN_SIZE"), "Unexpected size for " + column);
                 }
             }
 
-            String longSize = "x".repeat(500);
+            String longSize = "x".repeat(100);
             try (PreparedStatement update = connection.prepareStatement(
                     "UPDATE perfil_sorteo SET talla_camisa = ?")) {
                 update.setString(1, longSize);

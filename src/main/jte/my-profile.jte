@@ -843,25 +843,25 @@
                           <div class="form-grid preference-size-grid">
                             <div class="form-group">
                               <label for="tallaCamisa_${perfilDelSorteo.getId()}">👕 Talla de Camisa</label>
-                              <input type="text" id="tallaCamisa_${perfilDelSorteo.getId()}" name="tallaCamisa" value="${valorCamisa}" placeholder="Ej: S, M, L, XL" maxlength="500">
+                              <input type="text" id="tallaCamisa_${perfilDelSorteo.getId()}" name="tallaCamisa" value="${valorCamisa}" placeholder="Ej: S, M, L, XL" maxlength="100">
                             </div>
                             <div class="form-group">
                               <label for="tallaPantalon_${perfilDelSorteo.getId()}">👖 Talla de Pantalón</label>
-                              <input type="text" id="tallaPantalon_${perfilDelSorteo.getId()}" name="tallaPantalon" value="${valorPantalon}" placeholder="Ej: 42, 44" maxlength="500">
+                              <input type="text" id="tallaPantalon_${perfilDelSorteo.getId()}" name="tallaPantalon" value="${valorPantalon}" placeholder="Ej: 42, 44" maxlength="100">
                             </div>
                             <div class="form-group">
                               <label for="tallaZapato_${perfilDelSorteo.getId()}">👟 Talla de Zapato</label>
-                              <input type="text" id="tallaZapato_${perfilDelSorteo.getId()}" name="tallaZapato" value="${valorZapato}" placeholder="Ej: 42, 38" maxlength="500">
+                              <input type="text" id="tallaZapato_${perfilDelSorteo.getId()}" name="tallaZapato" value="${valorZapato}" placeholder="Ej: 42, 38" maxlength="100">
                             </div>
                             <div class="form-group">
                               <label for="tallaChaqueta_${perfilDelSorteo.getId()}">🧥 Talla de Chaqueta</label>
-                              <input type="text" id="tallaChaqueta_${perfilDelSorteo.getId()}" name="tallaChaqueta" value="${valorChaqueta}" placeholder="Ej: S, M, L" maxlength="500">
+                              <input type="text" id="tallaChaqueta_${perfilDelSorteo.getId()}" name="tallaChaqueta" value="${valorChaqueta}" placeholder="Ej: S, M, L" maxlength="100">
                             </div>
                           </div>
                           <div class="form-group preference-textarea-group">
                             <label for="preferencias_${perfilDelSorteo.getId()}">💭 Preferencias y gustos</label>
-                            <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" maxlength="500" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
-                            <small class="markdown-help">Máximo 500 caracteres. Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
+                            <textarea id="preferencias_${perfilDelSorteo.getId()}" name="preferencias" class="markdown-source" maxlength="100" placeholder="Cuéntanos tus gustos, hobbies y colores favoritos. Puedes usar Markdown y pegar enlaces directamente." data-preview-target="preferencias_preview_${perfilDelSorteo.getId()}" data-empty-target="preferencias_preview_${perfilDelSorteo.getId()}">${valorPreferencias}</textarea>
+                            <small class="markdown-help">Máximo 100 caracteres. Ejemplos: <strong>**negrita**</strong>, <em>*cursiva*</em>, <code>- Lista de deseos</code>, enlace con texto <code>[Zapatillas adidas](https://www.adidas.es/producto)</code> o URL directa <code>https://www.adidas.es/producto</code>.</small>
                           </div>
                         </div>
                         <div class="preference-modal-actions">

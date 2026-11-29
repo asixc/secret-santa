@@ -77,7 +77,7 @@ class UsuarioServiceTest {
     }
 
     @Test
-    void actualizarPerfilSorteo_aceptaHasta500CaracteresEnCadaCampo() {
+    void actualizarPerfilSorteo_aceptaHasta100CaracteresEnCadaCampo() {
         PerfilSorteo perfil = new PerfilSorteo();
         Usuario usuario = new Usuario();
         usuario.setNombre("Usuario de prueba");
@@ -98,7 +98,7 @@ class UsuarioServiceTest {
     }
 
     @Test
-    void actualizarPerfilSorteo_rechazaMasDe500CaracteresEnCadaCampoAntesDeGuardar() {
+    void actualizarPerfilSorteo_rechazaMasDe100CaracteresEnCadaCampoAntesDeGuardar() {
         String oversizedValue = "x".repeat(UsuarioService.MAX_PROFILE_FIELD_LENGTH + 1);
 
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(

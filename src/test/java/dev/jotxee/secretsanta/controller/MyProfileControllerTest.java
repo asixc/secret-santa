@@ -28,19 +28,19 @@ class MyProfileControllerTest {
         Usuario usuario = new Usuario();
         usuario.setId(7L);
         usuario.setEmail("usuario@example.com");
-        String validationMessage = "Talla de camisa no puede superar 500 caracteres";
+        String validationMessage = "Talla de camisa no puede superar 100 caracteres";
         when(usuarioService.obtenerPorEmail(usuario.getEmail())).thenReturn(usuario);
-        when(usuarioService.actualizarPerfilSorteo(7L, 10L, "x".repeat(501), "42", "43", "L", "Preferencias"))
+        when(usuarioService.actualizarPerfilSorteo(7L, 10L, "x".repeat(101), "42", "43", "L", "Preferencias"))
                 .thenThrow(new IllegalArgumentException(validationMessage));
         RedirectAttributesModelMap redirectAttributes = new RedirectAttributesModelMap();
 
         String view = controller.actualizarPerfilSorteo(
                 new ParticipanteUserDetails(usuario), 10L,
-                "x".repeat(501), "42", "43", "L", "Preferencias", redirectAttributes
+                "x".repeat(101), "42", "43", "L", "Preferencias", redirectAttributes
         );
 
         assertEquals("redirect:/my-profile", view);
         assertEquals(validationMessage, redirectAttributes.getFlashAttributes().get("error"));
-        verify(usuarioService).actualizarPerfilSorteo(7L, 10L, "x".repeat(501), "42", "43", "L", "Preferencias");
+        verify(usuarioService).actualizarPerfilSorteo(7L, 10L, "x".repeat(101), "42", "43", "L", "Preferencias");
     }
 }

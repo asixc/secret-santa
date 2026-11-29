@@ -22,7 +22,7 @@ public class UsuarioService {
 
     public static final String USUARIO_NO_ENCONTRADO = "Usuario no encontrado";
     public static final String PERFIL_NO_ENCONTRADO = "Perfil de sorteo no encontrado";
-    public static final int MAX_PROFILE_FIELD_LENGTH = 500;
+    public static final int MAX_PROFILE_FIELD_LENGTH = 100;
     
     private final UsuarioRepository usuarioRepository;
     private final PerfilSorteoRepository perfilSorteoRepository;
