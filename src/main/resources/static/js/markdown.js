@@ -16,9 +16,11 @@
       return token;
     });
 
-    html = html.replace(/https?:\/\/[^\s<>"]+/gi, (url) =>
-      '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>'
-    );
+    html = html.replace(/https?:\/\/[^\s<>"]+/gi, (url) => {
+      const token = '@@MDLINK' + links.length + '@@';
+      links.push('<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
+      return token;
+    });
     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/__([^_]+?)__/g, '<strong>$1</strong>');
     html = html.replace(/\*([^*]+?)\*/g, '<em>$1</em>');
