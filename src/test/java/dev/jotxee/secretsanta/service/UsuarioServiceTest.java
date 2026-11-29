@@ -77,46 +77,46 @@ class UsuarioServiceTest {
     }
 
     @Test
-    void actualizarPerfilSorteo_aceptaHasta100CaracteresEnCadaCampo() {
+    void actualizarPerfilSorteo_acepta100CaracteresEnTallasY500EnPreferencias() {
         PerfilSorteo perfil = new PerfilSorteo();
         Usuario usuario = new Usuario();
         usuario.setNombre("Usuario de prueba");
         perfil.setUsuario(usuario);
         when(perfilSorteoRepository.findByIdAndUsuarioId(10L, 7L)).thenReturn(Optional.of(perfil));
-        String maxLengthValue = "x".repeat(UsuarioService.MAX_PROFILE_FIELD_LENGTH);
+        String maxSizeValue = "x".repeat(UsuarioService.MAX_SIZE_FIELD_LENGTH);
+        String maxPreferencesValue = "x".repeat(UsuarioService.MAX_PREFERENCES_LENGTH);
 
         usuarioService.actualizarPerfilSorteo(
-            7L, 10L, maxLengthValue, maxLengthValue, maxLengthValue, maxLengthValue, maxLengthValue
+            7L, 10L, maxSizeValue, maxSizeValue, maxSizeValue, maxSizeValue, maxPreferencesValue
         );
 
-        assertEquals(maxLengthValue, perfil.getTallaCamisa());
-        assertEquals(maxLengthValue, perfil.getTallaPantalon());
-        assertEquals(maxLengthValue, perfil.getTallaZapato());
-        assertEquals(maxLengthValue, perfil.getTallaChaqueta());
-        assertEquals(maxLengthValue, perfil.getPreferencias());
+        assertEquals(maxSizeValue, perfil.getTallaCamisa());
+        assertEquals(maxSizeValue, perfil.getTallaPantalon());
+        assertEquals(maxSizeValue, perfil.getTallaZapato());
+        assertEquals(maxSizeValue, perfil.getTallaChaqueta());
+        assertEquals(maxPreferencesValue, perfil.getPreferencias());
         verify(perfilSorteoRepository).save(perfil);
     }
 
     @Test
-    void actualizarPerfilSorteo_rechazaMasDe100CaracteresEnCadaCampoAntesDeGuardar() {
-        String oversizedValue = "x".repeat(UsuarioService.MAX_PROFILE_FIELD_LENGTH + 1);
+    void actualizarPerfilSorteo_rechazaTallasSobre100YPreferenciasSobre500() {
+        String oversizedSize = "x".repeat(UsuarioService.MAX_SIZE_FIELD_LENGTH + 1);
 
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
-            7L, 10L, oversizedValue, "42", "43", "L", "Preferencias"
+            7L, 10L, oversizedSize, "42", "43", "L", "Preferencias"
         ));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
-            7L, 10L, "M", oversizedValue, "43", "L", "Preferencias"
+            7L, 10L, "M", oversizedSize, "43", "L", "Preferencias"
         ));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
-            7L, 10L, "M", "42", oversizedValue, "L", "Preferencias"
+            7L, 10L, "M", "42", oversizedSize, "L", "Preferencias"
         ));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
-            7L, 10L, "M", "42", "43", oversizedValue, "Preferencias"
+            7L, 10L, "M", "42", "43", oversizedSize, "Preferencias"
         ));
         assertThrows(IllegalArgumentException.class, () -> usuarioService.actualizarPerfilSorteo(
-            7L, 10L, "M", "42", "43", "L", oversizedValue
+            7L, 10L, "M", "42", "43", "L", "x".repeat(UsuarioService.MAX_PREFERENCES_LENGTH + 1)
         ));
-
         verify(perfilSorteoRepository, never()).findByIdAndUsuarioId(any(), any());
         verify(perfilSorteoRepository, never()).save(any(PerfilSorteo.class));
     }
